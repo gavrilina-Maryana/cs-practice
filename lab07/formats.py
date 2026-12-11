@@ -3,13 +3,13 @@ import json
 def csv_to_records(text):
     data = []
     lines = text.strip().split('\n')
-    if not lines:
+    if not lines or lines == ['']:
         return data
     
-    headers = lines[0].split(',')
+    headers = [h.strip() for h in lines[0].split(',')]
     
     for line in lines[1:]:
-        values = line.split(',')
+        values = [v.strip() for v in line.split(',')]
         record = {}
         for i in range(len(headers)):
             if i < len(values):
@@ -22,9 +22,9 @@ def parse_settings(lines):
     current_key = None
     
     for line in lines:
-        line = line.strip()
+        line = line.split('#')[0].strip()
         
-        if not line or line.startswith('#'):
+        if not line:
             continue
             
         if line.startswith('-'):
@@ -64,7 +64,9 @@ def merge_by_key(rows, extra, key='id'):
         new_row = row.copy()
         row_id = row.get(key)
         if row_id in extra:
-            new_row.update(extra[row_id])
+            for k, v in extra[row_id].items():
+                if k not in new_row:
+                    new_row[k] = v
         merged_rows.append(new_row)
     return merged_rows
 
