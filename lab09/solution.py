@@ -1,38 +1,37 @@
 import numpy as np
-from pprint import pprint
 
 def make_hours():
-    return np.arange(0.0, 22.0, 3)
+    return np.arange(0, 22, 3).tolist()
 
 def vector_report(values):
+    arr = np.array(values)
     return {
-        "third" : values[2].tolist(),
-        "last" : values[-1].tolist(),
-        "midlle" : values[2:6].tolist(),
-        "every_second" : values[::2].tolist(),
-        "reversed" : values[::-1].tolist()
+        "third": float(arr[2]),
+        "last": float(arr[-1]),
+        "middle": arr[2:6].tolist(),
+        "every_second": arr[::2].tolist(),
+        "reversed": arr[::-1].tolist()
     }
 
 def change_vector(values):
-    val_copy = values.copy()
-    #val_copy = values
-    val_copy[2:4] = 99
-    val_copy[::2] = -1
-    return val_copy
+    arr = np.array(values, dtype=float).copy()
+    arr[2:4] = 99
+    arr[::2] = -1
+    return arr.tolist()
 
 def cap_above(values, limit):
-    arr = values.copy()
+    arr = np.array(values, dtype=float).copy()
     arr[arr > limit] = limit
-    return arr
+    return arr.tolist()
 
 def celsius_to_fahrenheit(values):
-    return values * (9/5 + 32)
+    arr = np.array(values, dtype=float)
+    return (arr * 9 / 5 + 32).tolist()
 
-vector = make_hours()
-vector_new = change_vector(vector)
-pprint(make_hours())
-print(vector_report(vector))
-pprint(celsius_to_fahrenheit(vector))
-print(cap_above(vector, limit))
-print(vector)
-print(vector)
+if __name__ == "__main__":
+    test_vector = [0, 3, 6, 9, 12, 15, 18, 21]
+    print(make_hours())
+    print(vector_report(test_vector))
+    print(change_vector(test_vector))
+    print(cap_above(test_vector, 10))
+    print(celsius_to_fahrenheit(test_vector))
