@@ -1,0 +1,28 @@
+{
+  "workbook": "Лабораторная 12 — Гаврилина Мария",
+  "topic": "Spotify Tracks Dataset | Audio Features",
+  "dashboard": {
+    "charts": [
+      "Средняя популярность по жанрам (столбчатая)",
+      "Доли треков по explicit (кольцевая)",
+      "Средняя популярность по mode (столбчатая)"
+    ],
+    "selectors": [
+      "track_genre",
+      "explicit",
+      "mode"
+    ],
+    "calculated_fields": [
+      "Total score = popularity + danceability * 100",
+      "duration_min = duration_ms / 60000",
+      "Tracks count = COUNT(popularity)"
+    ],
+    "table_fields": [
+      "track_genre",
+      "explicit",
+      "mode",
+      "Total score"
+    ]
+  },
+  "link": "https://datalens.ru/datasets/dw84sazah4zyv-novyy-dataset"
+}

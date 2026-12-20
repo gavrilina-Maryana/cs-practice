@@ -1,16 +1,16 @@
-# Анализ музыкальной индустрии (Spotify Tracks Dataset)
+# Итоговый проект DataSc101: Анализ музыкальной индустрии (Spotify)
 
-**Автор:** [Гаврилина Марьяна Николаевна]
-**Датасет:** [https://kaggle.com/datasets/saichaitanyareddyai/spotify-tracks-dataset-audio-features]
+**Автор:** Гаврилина Мария
+**Датасет:** Spotify Tracks Dataset | Audio Features
+**Ссылка на датасет:** https://www.kaggle.com/datasets/saichaitanyareddyai/spotify-tracks-dataset-audio-features
 
 ## Исследовательский вопрос
-Какие музыкальные жанры имеют самую высокую танцевальность, и как менялась популярность музыки с годами?
+Какие музыкальные жанры имеют самую высокую среднюю популярность и танцевальность, и как популярность трека зависит от его длительности?
 
-## Как запустить
-1. Установите зависимости: `pip install numpy matplotlib`
-2. Положите файл `spotify.csv` в папку `data/`
-3. Запустите скрипт: `python src/analysis.py`
-Результаты появятся в `results/answers.txt` и `charts/`.
+## Описание данных
+Файл `data/spotify-tracks-dataset-detailed.csv` содержит информацию о треках: название, исполнитель, жанр (`track_genre`), популярность (`popularity`), танцевальность (`danceability`), длительность (`duration_ms`) и другие аудио-признаки.
 
-## Дашборд
-Ссылка на DataLens: [Вставьте ссылку из LINK.txt]
+## Как запустить программу
+1. Установите зависимости:
+   ```bash
+   pip install numpy matplotlib
