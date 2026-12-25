@@ -39,14 +39,24 @@ def analyze_data(data):
     max_d = max(duration_min)
     bins = np.linspace(min_d, max_d, 11)
 
+
+    filtered_durations = [
+        (d["popularity"], dur)
+        for d, dur in zip(data, duration_min)
+        if 0.5 <= dur <= 15.0
+    ]
+
+    bins = np.arange(0.5, 15.5, 1.0)
+
     duration_bins_stats = []
     for i in range(len(bins) - 1):
         low, high = bins[i], bins[i + 1]
-        subset = [d["popularity"] for d, dur in zip(data, duration_min) if low <= dur < high]
+        subset = [pop for pop, dur in filtered_durations if low <= dur < high]
         if subset:
             center = (low + high) / 2
             avg_p = sum(subset) / len(subset)
             duration_bins_stats.append((center, avg_p, len(subset)))
+
 
     genre1, genre2 = "pop", "classical"
     g1_avg = (genre_stats[genre1]["pop_sum"] / genre_stats[genre1]["count"]) if genre_stats[genre1]["count"] > 0 else 0.0
